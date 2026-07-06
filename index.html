@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyberShield - Phishing & URL Risk Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CyberShield</p>
+        <h1>Phishing & URL Risk Analyzer</h1>
+      </div>
+      <div class="status-pill" id="storageStatus">Local-first scanner</div>
+    </header>
+
+    <main class="layout">
+      <section class="scanner-panel">
+        <div class="tabs" role="tablist" aria-label="Scanner type">
+          <button class="tab active" id="urlTab" type="button">URL Scanner</button>
+          <button class="tab" id="emailTab" type="button">Email Scanner</button>
+        </div>
+
+        <form id="scanForm">
+          <label for="scanInput" id="inputLabel">Paste a suspicious URL</label>
+          <textarea id="scanInput" rows="9" spellcheck="false" placeholder="https://secure-paypa1-login.example.com/verify?account=blocked"></textarea>
+
+          <div class="actions">
+            <button class="primary" type="submit">Analyze Risk</button>
+            <button class="ghost" type="button" id="sampleBtn">Load Sample</button>
+            <button class="ghost" type="button" id="clearBtn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="score-card">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">0</span>
+            <small>/100</small>
+          </div>
+          <div>
+            <p class="eyebrow">Risk Level</p>
+            <h2 id="riskLabel">Ready to scan</h2>
+            <p id="summaryText">Paste a URL or email body to generate an explainable security report.</p>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div id="meterFill"></div>
+        </div>
+
+        <div class="quick-stats">
+          <div><strong id="linkCount">0</strong><span>Links</span></div>
+          <div><strong id="flagCount">0</strong><span>Flags</span></div>
+          <div><strong id="safeCount">0</strong><span>Safe Signals</span></div>
+        </div>
+
+        <div class="report-actions">
+          <button class="secondary" type="button" id="downloadBtn">Download Report</button>
+          <button class="secondary" type="button" id="copyBtn">Copy Summary</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="details-grid">
+      <article>
+        <h3>Risk Explanation</h3>
+        <ul class="finding-list" id="findingsList">
+          <li class="muted">No scan yet.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Extracted Indicators</h3>
+        <div class="indicator-list" id="indicatorList">
+          <p class="muted">URLs, domains, and suspicious terms will appear here.</p>
+        </div>
+      </article>
+
+      <article>
+        <h3>Local Scan History</h3>
+        <div class="history-head">
+          <span id="historyCount">0 scans saved</span>
+          <button class="text-btn" type="button" id="clearHistoryBtn">Clear history</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Built for defensive cybersecurity learning. Do not enter passwords or private data.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
